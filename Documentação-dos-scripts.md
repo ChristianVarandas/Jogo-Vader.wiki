@@ -21,15 +21,17 @@ using UnityEngine.SceneManagement; <br>
 </ul>
 <h2> } </h2>
 
-## public class ScriptsDoJogo <br>{
 
+# Scripts do Jogo
 
-ScriptDosMenus() <br>{ <br>
+### public class Menu : MonoBehaviour
+{ <br>
  //Script com métodos atribuídos aos eventos OnClick de cada botão dos menus de início e fim. 
 
 
  <strong>Onclick();</strong> <br>
- // Retorna um valor ou chama uma função quando o botão for clicado com o mouse
+ // Retorna um valor ou chama uma função quando o botão for clicado com o mouse <br>
+ // Não é usado no script, pois é uma funcionalidade feita no editor do Unity
 
  <strong>LoadScene();</strong> <br>
  // Possui o nome de uma cena como argumento e troca da cena atual para ela
@@ -39,10 +41,6 @@ ScriptDosMenus() <br>{ <br>
 
 
 ``` csharp
-
-public class Menu : MonoBehaviour
-{
-
     public void IniciarJogo()
     {
         SceneManager.LoadScene("Jogo");
@@ -64,6 +62,9 @@ public class Menu : MonoBehaviour
     }
 }
 ```
-// Os métodos IniciarJogo, Reiniciar e Voltar, são executados quando os botões com o mesmo texto são clicados, todos trocam a cena atual para as cenas do jogo no menu principal, do jogo no menu de derrota e do menu principal, respectivamente.
+// Os métodos IniciarJogo, Reiniciar e Voltar, são executados quando os botões com o mesmo texto são clicados, todos trocam a cena atual para as cenas do jogo no menu principal, do jogo no menu de derrota e do menu principal, respectivamente. <br>
 // O método SairJogo fecha o jogo no menu principal.
-## }
+
+### }
+
+## 
