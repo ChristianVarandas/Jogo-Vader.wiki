@@ -1,9 +1,9 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.Video;
-using UnityEngine.SceneManagement;
+using System; <br>
+using System.Collections; <br>
+using System.Collections.Generic; <br>
+using UnityEngine; <br>
+using UnityEngine.Video; <br> 
+using UnityEngine.SceneManagement; <br>
 
 ## public class MetodosDoUnity : MonoBehaviour <br> {
 
@@ -22,7 +22,7 @@ using UnityEngine.SceneManagement;
 <h2> } </h2>
 
 ## public class ClassesDoUnity : MonoBehaviour <br> {
-<li>SceneManager.LoadScene() <br> { <br>
+<li><h5>SceneManager.LoadScene()<h5> <br> { <br>
  Troca a cena atual do jogo para a cena cujo nome está entre parênteses; <br>
  No jogo, altera entre os menus de início e fim de jogo e o jogo em si; <br>
 } </li>
