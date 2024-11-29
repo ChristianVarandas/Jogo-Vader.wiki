@@ -12,6 +12,7 @@
 } </li>
 </li>
 </ul>
+### }
 
 ## Classes do Unity:
 <li>SceneManager.LoadScene() <br> { <br>
