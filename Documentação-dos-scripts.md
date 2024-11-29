@@ -27,10 +27,12 @@ using UnityEngine.SceneManagement; <br>
  // No jogo, altera entre os menus de início e fim de jogo e o jogo em si <br>
 </li>
 
-<li><strong>Application.Quit();<strong> <br>
+<li><strong>Application.Quit();</strong> <br>
  // Fecha o jogo
 </li>
 
-<li>GetComponent<>();
+<li><strong>GetComponent<>();</strong> <br>
+ // Procura o componente nomeado entre <> no objeto que contém o script e retorna apenas um <br>
+ // Usado no jogo para alterar e atributos como a posição de objetos
 
-<br> <h2>}</h2>
+<h2>}</h2>
