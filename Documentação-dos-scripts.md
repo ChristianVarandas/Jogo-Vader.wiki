@@ -1,4 +1,4 @@
-### public class MetodosDoUnity : MonoBehaviour <br> {
+## public class MetodosDoUnity : MonoBehaviour <br> {
 
 <ul>
 <li>Start() <br> { <br>
@@ -12,7 +12,7 @@
 } </li>
 </li>
 </ul>
-### }
+<h2> } </h2>
 
 ## Classes do Unity:
 <li>SceneManager.LoadScene() <br> { <br>
