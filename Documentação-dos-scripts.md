@@ -22,7 +22,7 @@ using UnityEngine.SceneManagement; <br>
 <h2> } </h2>
 
 ## public class ClassesDoUnity : MonoBehaviour <br> {
-<li><h3>SceneManager.LoadScene()<h3> <br> { <br>
+<li><h4>SceneManager.LoadScene()<h4> <br> { <br>
  Troca a cena atual do jogo para a cena cujo nome está entre parênteses; <br>
  No jogo, altera entre os menus de início e fim de jogo e o jogo em si; <br>
 } </li>
