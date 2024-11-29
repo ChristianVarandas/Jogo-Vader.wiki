@@ -34,5 +34,12 @@ using UnityEngine.SceneManagement; <br>
 <li><strong>GetComponent<>();</strong> <br>
  // Procura o componente nomeado entre <> no objeto que contém o script e retorna apenas um <br>
  // Usado no jogo para alterar e atributos como a posição de objetos
+</li> <br>
 
+<li><strong>Input.GetAxis("Horizontal" e "Vertical); </li><br>
+<li><strong>Input.GetMouseButtonDown()</strong> <br>
+ // Ambos recebem um valor dependendo da tecla/botão apertado pelo usuário
+ // GetAxis retorna um número, o valores "Horizontal e Vertical" retornam entre -1 e 1. Ao pressionar e soltar uma das teclas de movimento (W, A, S e D ou as setas, esse valor vai subindo de 0 até -1 para A, a seta esquerda, S e a seta para baixo; e de 0 a 1 para D, a seta direita, W e a seta para cima.
+ // GetMouseButtonDown retorna "true" quando um botão do mouse for pressionado ou apenas se for um botão específico, dependendo do valor entre parênteses
+</li>
 <h2>}</h2>
