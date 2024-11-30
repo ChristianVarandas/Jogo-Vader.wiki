@@ -118,7 +118,11 @@ public class Jogador : MonoBehaviour
 <li>transform.position; muda os valores x, y e z do transform do objeto, alterando sua posição. Nesse script, leva o jogador para um posição no início do mapa.</li>
 </ul>
 <strong>Update()</strong>
-<li></li>
-<li></li>
-
+<li>Floats horizontal e vertical; armazenam os valores de Input.GetAxis para mover o jogador nos eixos X e Z, seu valor é atribuído em Update para sempre se atualizar com a entrada do jogador.</li>
+<li>Vector3 Mover; recebe os valores de horizontal e vertical em X e Z, respectivamente. O Y é sempre igual a 0 pois o jogo não tem movimento vertical. Logo depois também recebe um valor com o método TransformDirection para que a direção do objeto jogador se altere com a da câmera. Isso faz com que as direações do X e Z locais (do objeto jogador) mudem para que a frente sempre seja a direção da câmera. Finalmente, o valor Y é zerado para garantir que o jogador não se move verticalmente.</li>
+<li>ControleJogador.Move(); Move é um método usado com o componente CharacterController para alterar sua posição com os valores de um Vector3. Aqui, a posição do jogador é alterada nos eixos X e Z quando as teclas de movimento são apertadas, com os valores de Input.GetAxis. Eles são multiplicados por Time.deltaTime, para que o movimento seja liso e não se altere com o FPS, e pelo valor da velocidade.</li>
+<li>if(mover != Vector3.zero): o sinal de ! indica que a condição é invertida, então esssa condição será verdadeira quando o valor de mover seja diferente de (0,0,0), ou seja, quando o jogador se mover. Então, acontece algum movimento, o jogador é rotacionado. O método Quaternion.Slerp faz com que a rotação inicie na posição atual (tranform.position) e vá se aproximando da direção para qual a câmera está olhando (LookRotation(mover)). O último valor (Time.deltaTime * 10) define quão rápido essa rotação acontece.</li>
+<li>if(vida <= 0 || transform.position.z >= -46); o sinal || signifaca que esxistem duas condições e a condicional será verdadeira se uma delas ou ambas, for verdadeira.<br>
+Cada vez que o jogador sofre um ataque, o valor da sua vida diminui e quando ele chega a 0, o jogador perde e é enviado para o menu final. <br>
+Alternativamente, quando o jogador passar da posição -46, significa que ele chegou no fim do mapa e ganhou, também sendo levado para a atela final.</li>
 <br> 
