@@ -208,18 +208,23 @@ public class Inimigo : MonoBehaviour
 <li>GameObject.Find; procura um GameObject pelo seu nome, com o .transform, retorna os valores do transform do objeto encontrado.</li>
 </ul>
 
-<strong>Update</strong><br>
+<strong>Update()</strong><br>
 <ul>
 <li>PosicaoJogador; é criado um Vector3 que armazena a posição do jogador nos eixos X, Y e Z.</li>
 <li>Vector3.Distance; retorna a distância entre dois vetores como um float.</li>
-<li>if (Vector3.Distance(transform.position, posicaoJogador) < alcance); checa se o jogador está dentro do alcance do ataque do inimigo.</li>
+<li>if (Vector3.Distance(transform.position, posicaoJogador) < alcance); checa se o jogador está dentro do alcance do ataque do inimigo. Enquanto ele estiver, os códigos seguintes serão executados:</li>
+ <ul>
 <li>distanciaJogador; subtrai-se os valores das posições do jogador e inimigo para ter a posição do jogador em relação ao inimigo</li>
 <li>virar; a velocidade com que o inimigo se vira é multiplicada com Time.Deltatime para que não se altere com o FPS.</li>
-<li>virarPara; Vector3 com </li>
-<li></li>
-<li></li>
-<li></li>
+<li>RotateTowards(transform.forward, direcaoJogador, virar, 0f); transform.forward é a rotação do objeto no eixo Z, ou seja, a direção para qual ele está virado. O método RotateTowards retorna esse valor rotacionado para direçãoJogador, dentro da velocidade definida em virar. Esses valores são atribuídos a virarPara</li>
+<li>Quaternion.LookRotation(virarPara); faz com que a frente do objeto seja rotacionada para a direção de virarPara. O quaternion é o que o Unity usa pra realizar rotações.</li>
+<li>espera += Time.deltaTime; quando o jogador entra no alcance, o ataque é carregado. Essa soma aumenta o valor do contador com o tempo.</li>
+<li>if (espera >= esperaTempo); quando passa tempo suficiente para o ataque ser realizado, o contador volta pro 0 e o método inimigoAtacar é chamado.</li>
+</li>
 </ul>
+</ul>
+
+<strong>inimigoAtacar()</strong>
 
 ## Script que controla as portas que separam o jogo em 3 fases
 ```
