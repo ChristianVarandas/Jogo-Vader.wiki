@@ -221,3 +221,30 @@ public class Inimigo : MonoBehaviour
 <li></li>
 </ul>
 
+## Script que controla as portas que separam o jogo em 3 fases
+```
+public class Fase : MonoBehaviour
+{
+    public static int inimigosDerrotados;
+    public int totalInimigos;
+    public bool portaAberta = false;
+
+    void Update()
+    {
+        abrirPorta();
+    }
+
+    void abrirPorta()
+    {
+        if (inimigosDerrotados > totalInimigos)
+        {
+            Animator animarPorta = GetComponent<Animator>();
+            portaAberta = true;
+            animarPorta.SetTrigger("PortaAberta");
+        }
+    }
+}
+```
+
+### Variáveis
+<li></li>
