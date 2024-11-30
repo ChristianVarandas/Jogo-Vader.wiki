@@ -126,3 +126,98 @@ public class Jogador : MonoBehaviour
 Cada vez que o jogador sofre um ataque, o valor da sua vida diminui e quando ele chega a 0, o jogador perde e é enviado para o menu final. <br>
 Alternativamente, quando o jogador passar da posição -46, significa que ele chegou no fim do mapa e ganhou, também sendo levado para a atela final.</li>
 <br> 
+
+
+## Script dos inimigos
+
+```
+public class Inimigo : MonoBehaviour
+{
+    [SerializeField] float alcance = 20f;
+    [SerializeField] float velocidadeOlhar = 5f;
+
+    public Jogador JogadorScript;
+    private int vida, dano;
+    private Transform jogadorTransform;
+    private float espera = 0f;
+    private float esperaTempo = 3f;
+
+    void Start()
+    {
+        jogadorTransform = GameObject.Find("Jogador").transform;
+
+    }
+
+    void Update()
+    {
+        Vector3 posicaoJogador = new Vector3(jogadorTransform.position.x, transform.position.y, jogadorTransform.position.z);
+
+        if(JogadorScript.vida <= 0)
+        {
+            SceneManager.LoadScene("FimJogo");
+        }
+ 
+        if (Vector3.Distance(transform.position, posicaoJogador) < alcance)
+        {
+
+            Vector3 direcaoJogador = posicaoJogador - transform.position;
+            float virar = velocidadeOlhar * Time.deltaTime;
+            Vector3 virarPara = Vector3.RotateTowards(transform.forward, direcaoJogador, virar, 0f);
+
+            transform.rotation = Quaternion.LookRotation(virarPara);
+
+            espera += Time.deltaTime;
+            if (espera >= esperaTempo)
+            {
+                espera = espera - esperaTempo;
+                inimigoAtacar();
+                Debug.Log("tempo");
+            }
+        }
+    }       
+
+    private void inimigoAtacar()
+    {
+        RaycastHit ataque;
+        if (Physics.Raycast(transform.position, transform.forward, out ataque, alcance))
+        {
+            Debug.DrawRay(transform.position, transform.forward * ataque.distance, Color.yellow);
+            Debug.Log(ataque.collider.name);
+            if (ataque.collider.gameObject.tag == "Player")
+            {
+                JogadorScript.vida -= 20;
+                Debug.Log(JogadorScript.vida);
+            }
+        }
+    }
+}
+```
+### Variáveis
+<ul>
+<li>Alcance; distância máxima entre o inimigo e jogador para que o inimigo ataque.</li>
+<li>VelocidadeOlhar; o quão rápido o inimigo vai se virar para a posição do jogador./li>
+<li>JogadorScript; referência ao script que controla o jogador para acessar sua variável "vida".</li>
+<li>Dano; número que será subtraído da vida do jogador quando ele é acertado.</li>
+<li>JogadorTransform; referência ao componente Transform do jogador para usar sua posição.</li>
+<li>Espera; usada como um contador para o tempo entre os ataques.</li>
+<li>EsperaTempo; valor que o inimigo espera antes de atacar.</li>
+</ul>
+
+<strong>Start()</strong><br>
+<ul>
+<li>GameObject.Find; procura um GameObject pelo seu nome, com o .transform, retorna os valores do transform do objeto encontrado.</li>
+</ul>
+
+<strong>Update</strong><br>
+<ul>
+<li>PosicaoJogador; é criado um Vector3 que armazena a posição do jogador nos eixos X, Y e Z.</li>
+<li>Vector3.Distance; retorna a distância entre dois vetores como um float.</li>
+<li>if (Vector3.Distance(transform.position, posicaoJogador) < alcance); checa se o jogador está dentro do alcance do ataque do inimigo.</li>
+<li>distanciaJogador; subtrai-se os valores das posições do jogador e inimigo para ter a posição do jogador em relação ao inimigo</li>
+<li>virar; a velocidade com que o inimigo se vira é multiplicada com Time.Deltatime para que não se altere com o FPS.</li>
+<li>virarPara; Vector3 com </li>
+<li></li>
+<li></li>
+<li></li>
+</ul>
+
