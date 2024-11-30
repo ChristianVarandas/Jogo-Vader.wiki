@@ -349,5 +349,18 @@ public class AtaqueJogador : MonoBehaviour
 <ul>
 <li>Coloca o valor da variável atacando como verdadeiro.</li>
 <li>Coloca ataquePronto como falso, para que o ataque não seja realizado várias vezes seguidas ou ao mesmo tempo.</li>
-<li></li>
+<li>Cria um Animator chamado animacao, que é conectado ao componente Animator do sabre de luz.</li>
+<li>SetTrigger(); ativa a trigger "Ataque" do animator do Sabre, realizando a animação de ataque do sabre.</li>
+<li>Conecta o componente AudioSource do sabre á variável somSabre</li>
+<li>PlayOneShot(); toca o arquivo de som referente à variável somSabreAtaque.</li>
+<li>StarCoroutine(tempoAtaque()); esse método executa código separadamente do resto, que permite que mais de uma função aconteça ao mesmo tempo.</li>
+<li><strong>IEnumerator tempoAtaque;</strong> inicia outra Coroutine, colisaoAtaque(). Além disso, usa o método WaitForSeconds, que pausa a Coroutine por um valor em segundos, após esse tempo passar, a execução continua. Então após o tempo dado velocidadeAtaque, ataquePronto se torna verdadeiro, permitindo que o jogador ataque novamente.</li>
+<li><strong>IEnumerator colisaoAtaque;</strong> aguarda por 1 segundo, durante esse tempo a variável atacando é verdadeira e depois a muda para falsa, parando o ataque para que ele não seja realizado infinitamente.</li>
 </ul>
+
+<strong>OnTriggerEnter()</strong>
+<ul>
+<li>O colisor do ataque possui o atributo isTrigger. Isso impede que ele colida fisicamente com outros objeto, mas ainda permite que as funções de colisões sejam utilizadas.</li>
+<li>if (other.tag == "Inimigo" && atacando); ao entrar em colisão com algo, será checado se o outro objeto (identificado por other) é um inimigo e se um ataque está sendo realizado.</li>
+<li>Se sim, o método Destroy() deleta o inimigo e o número de inimigos derrotados, no script Fase, aumenta em 1.</li>
+<ul>
