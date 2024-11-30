@@ -130,7 +130,7 @@ Alternativamente, quando o jogador passar da posição -46, significa que ele ch
 
 ## Script dos inimigos
 
-```
+``` csharp
 public class Inimigo : MonoBehaviour
 {
     [SerializeField] float alcance = 20f;
@@ -232,7 +232,7 @@ public class Inimigo : MonoBehaviour
 </ul>
 
 ## Script que controla as portas que separam o jogo em 3 fases
-```
+``` csharp
 public class Fase : MonoBehaviour
 {
     public static int inimigosDerrotados;
@@ -270,7 +270,7 @@ Chama o método AbrirPorta quando o número de inimigos derrotados alcançar o t
 Chama uma animação que abre a porta, permitindo que o jogador siga para a próxima parte.
 
 ## AtaqueJogador
-```
+``` csharp
 public class AtaqueJogador : MonoBehaviour
 {
     public Jogador scriptJogador;
