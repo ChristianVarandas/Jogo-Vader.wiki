@@ -263,8 +263,10 @@ public class Fase : MonoBehaviour
 </ul>
 
 ### Métodos
-<strong>Update()</strong>
+<strong>Update(): </strong>
 Chama o método AbrirPorta quando o número de inimigos derrotados alcançar o total da fase atual.
 
-<strong>AbrirPorta</strong>
+<strong>AbrirPorta: </strong>
 Chama uma animação que abre a porta, permitindo que o jogador siga para a próxima parte.
+
+## AtaqueJogador
