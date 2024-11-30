@@ -1,46 +1,28 @@
-using System; <br>
-using System.Collections; <br>
-using System.Collections.Generic; <br>
-using UnityEngine; <br>
-using UnityEngine.Video; <br> 
-using UnityEngine.SceneManagement; <br>
 
-## public class MetodosDoUnity : MonoBehaviour <br> {
+# Explicações Gerais
+## MétodosDoUnity
 
 <ul>
-<li><strong>Start()</strong> <br> { <br>
+<li><strong>Start()</strong> <br>
  É executado uma vez, quado o script é habilitado, antes do primeiro update; <br>
  Foi usado para atribuir valores a variáveis; <br>
-} </li>
+</li>
 <br>
-<li><strong>Update()</strong> <br> { <br>
+<li><strong>Update()</strong><br>
  Executado uma vez a cada frame, variando com o FPS atual; <br>
  Nele, foram executadas condicionais que precisam ser verificadas o tempo todo e variáveis cujo valor muda frequentemente e deve ser atualizado; <br>
-} </li>
 </li>
+
 </ul>
-<h2> } </h2>
+
 
 
 # Scripts do Jogo
-
-### public class Menu : MonoBehaviour
-{ <br>
- //Script com métodos atribuídos aos eventos OnClick de cada botão dos menus de início e fim. 
-
-
- <strong>Onclick();</strong> <br>
- // Retorna um valor ou chama uma função quando o botão for clicado com o mouse <br>
- // Não é usado no script, pois é uma funcionalidade feita no editor do Unity
-
- <strong>LoadScene();</strong> <br>
- // Possui o nome de uma cena como argumento e troca da cena atual para ela
-
-<strong>Application.Quit;</strong> <br>
- // Fecha o jogo
-
-
+## Script dos menus
 ``` csharp
+    public class Menu : MonoBehaviour
+{
+
     public void IniciarJogo()
     {
         SceneManager.LoadScene("Jogo");
@@ -62,9 +44,75 @@ using UnityEngine.SceneManagement; <br>
     }
 }
 ```
-// Os métodos IniciarJogo, Reiniciar e Voltar, são executados quando os botões com o mesmo texto são clicados, todos trocam a cena atual para as cenas do jogo no menu principal, do jogo no menu de derrota e do menu principal, respectivamente. <br>
-// O método SairJogo fecha o jogo no menu principal.
+ <strong>Onclick();</strong> <br>
+ Retorna um valor ou chama uma função quando o botão for clicado com o mouse. Não é usado no script, pois é uma funcionalidade feita no editor do Unity
 
-### }
+ <strong>LoadScene();</strong> <br>
+Possui o nome de uma cena como argumento e troca da cena atual para ela. Troca a cena para a cena do jogo nos botões "Reiniciar" e "Jogar" e para a cena do menu com o botão "Voltar".
 
-## 
+<strong>Application.Quit;</strong> <br>
+Fecha o jogo quando o botão "Sair" for clicado.<br>
+
+## Script do jogador
+``` csharp
+public class Jogador : MonoBehaviour
+{
+
+    private CharacterController controleJogador;
+    private Transform cam;
+    float speed = 10;
+    public int vida = 100;
+    public Vector3 mover;
+
+    void Start()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+        controleJogador = GetComponent<CharacterController>();
+        cam = Camera.main.transform;
+
+        transform.position = new Vector3(280f, 0.43f, -253f);
+
+    }
+
+    void Update()
+    {
+        float horizontal = Input.GetAxis("Horizontal");
+        float vertical = Input.GetAxis("Vertical");
+
+        mover = new Vector3(horizontal, 0, vertical);
+
+        mover = cam.TransformDirection(mover);
+        mover.y = 0;
+
+        controleJogador.Move(mover * Time.deltaTime * speed);
+
+        if(mover != Vector3.zero)
+        {
+        transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(mover), Time.deltaTime * 10);
+        }
+       
+        if(vida <= 0)
+        {
+            SceneManager.LoadScene("FimJogo");
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }  
+    }
+}
+```
+### Variáveis
+<ul>
+<li>ControleJogador: Referência ao componente CharacterController do jogador, usado para colisões e movimento. </li>
+<li>Cam: Recebe os valores do componente Transform da câmera, que guarda sua posição e rotação.</li>
+<li>Velocidade: Número que define quão rápido o jogador vai se movimentar</li>
+<li>Vida: Número que define quantos ataque o jogador pode sofrer antes de perder.</li>
+<li>Mover: Vector3 que recebe a entrada do usuário para movê-lo.</li>
+</ul>
+
+<strong>Start()</strong><br>
+<ul>
+<li>Cursor.LockState, define se o cursor ficará trancado na tela ou não. O valor "CursorLockMode.Locked" deixa o cursor invisível e trancado no centro da tela, já que no jogo não há elementos que necessitam dele.</li>
+<li></li>
+<br> 
+ // Script que faz a movimentação e rotação e controla a vida do jogador
