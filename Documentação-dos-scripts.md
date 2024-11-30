@@ -224,7 +224,12 @@ public class Inimigo : MonoBehaviour
 </ul>
 </ul>
 
-<strong>inimigoAtacar()</strong>
+<strong>inimigoAtacar()</strong> <br>
+<ul>
+<li>RaycastHit; armazena informações sobre um Raycast, que é um raio invisível.</li>
+<li>if (Physics.Raycast(transform.position, transform.forward, out ataque, alcance)); Physics.Raycast, cria um raio partindo da posição do inimigo, indo na direção para qual o inimigo está virado. Seu comprimento é igual ao alcance e informações sobre ele são armazenadas em ataque.</li>
+<li>if (ataque.collider.gameObject.tag == "Player"); se o raio colidir com o jogador, o valor de dano é subtraído da sua vida.</li>
+</ul>
 
 ## Script que controla as portas que separam o jogo em 3 fases
 ```
@@ -252,4 +257,14 @@ public class Fase : MonoBehaviour
 ```
 
 ### Variáveis
-<li></li>
+<ul>
+<li>inimigosDerrotados; é estático pois deve ser igual para todas as porta, conta quatos inimigos o jogador derrotou.</li>
+<li>totalInimgos; diferente para cada porta, é a quantidade de inimigos que devem ser derrotados para que ela abra.</li>
+</ul>
+
+### Métodos
+<strong>Update()</strong>
+Chama o método AbrirPorta quando o número de inimigos derrotados alcançar o total da fase atual.
+
+<strong>AbrirPorta</strong>
+Chama uma animação que abre a porta, permitindo que o jogador siga para a próxima parte.
