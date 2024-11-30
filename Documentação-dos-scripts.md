@@ -115,7 +115,9 @@ public class Jogador : MonoBehaviour
 <li>Cursor.LockState; define se o cursor ficará trancado na tela ou não. O valor "CursorLockMode.Locked" deixa o cursor invisível e trancado no centro da tela, já que no jogo não há elementos que necessitam dele.</li>
 <li>GetComponent<>(); busca por um componente do Unity no objeto que contém o script. Nesse caso, atribui o CharacterController do jogador à variável ControleJogador.</li>
 <li>Camera.main.transform; Camera se refere a classe do Unity de mesmo nome que contém as câmeras da cena, main significa que a câmera buscada é a câmera principal, e transform retorna os valores do componente transform desse objeto. Ou seja, a variável Cam recebe o transform da câmera principal.</li>
-<li></li>
+<li>transform.position; muda os valores x, y e z do transform do objeto, alterando sua posição. Nesse script, leva o jogador para um posição no início do mapa.</li>
+</ul>
+<strong>Update()</strong>
 <li></li>
 <li></li>
 
