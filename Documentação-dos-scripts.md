@@ -270,3 +270,84 @@ Chama o método AbrirPorta quando o número de inimigos derrotados alcançar o t
 Chama uma animação que abre a porta, permitindo que o jogador siga para a próxima parte.
 
 ## AtaqueJogador
+```
+public class AtaqueJogador : MonoBehaviour
+{
+    public Jogador scriptJogador;
+    public GameObject sabre;
+    public bool ataquePronto = true;
+    public float velocidadeAtaque = 3f;
+    public AudioClip somSabreAtaque;
+    public bool atacando = false;
+    public Fase fase;
+
+    void Update()
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
+            if (ataquePronto)
+            {
+                ataque();
+            }
+        }
+    }
+    public void ataque()
+    {
+        atacando = true;
+        ataquePronto = false;
+        Animator animacao = sabre.GetComponent<Animator>();
+        animacao.SetTrigger("Ataque");
+
+        AudioSource somSabre = GetComponent<AudioSource>();
+        somSabre.PlayOneShot(somSabreAtaque);
+
+        StartCoroutine(tempoAtaque());
+    }
+
+    IEnumerator tempoAtaque()
+    {
+        StartCoroutine(colisaoAtaque());
+        yield return new WaitForSeconds(velocidadeAtaque);
+        ataquePronto = true;
+    }
+
+  IEnumerator colisaoAtaque()
+    {
+        yield return new WaitForSeconds(1f);
+        atacando = false;
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.tag == "Inimigo" && atacando)
+        {
+            Debug.Log(other.name);
+            Destroy(other.gameObject);
+            Fase.inimigosDerrotados += 1;
+        }
+    }
+}
+```
+
+### Variáveis
+<ul>
+<li>scriptJogador; referência ao script que controla o jogador para alterar suas variáveis.</li>
+<li>sabre; referência ao objeto do sabre de luz para animação.</li>
+<li>ataquePronto; booleano que verifica se o jogador pode atacar.</li>
+<li>velocidadeAtaque; tempo mínimo entre cada ataque.</li>
+<li>somSabreAtaque; Arquivo de Aúdio para o ataque.</li>
+<li>atacando; booleano que informa se o ataque está sendo executado.</li>
+<li>fase;  referência ao script das portas para alterar suas variáveis.</li>
+</ul>
+
+### Métodos 
+
+<strong>Update()</strong>
+<li>Condicional: se o ataque não estiver no seu cooldown de 3 segundos e o botão esquerdo do mouse for pressionado, o método ataque() é chamado.</li>
+
+<strong>Ataque()</strong>
+<ul>
+<li>Coloca o valor da variável atacando como verdadeiro.</li>
+<li>Coloca ataquePronto como falso, para que o ataque não seja realizado várias vezes seguidas ou ao mesmo tempo.</li>
+<li></li>
+</ul>
