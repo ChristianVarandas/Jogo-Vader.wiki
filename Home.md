@@ -16,9 +16,17 @@ A Estrela da Morte segue o grupo com um rastreador implantado na nave e está se
 ### Personagens
 <ul>
 <li><strong>RD-D2: </strong> pequeno droide azul e branco. Fala apenas em beeps, porém suas ações e conversas com C-3PO mostram muita personalidade, sendo destemido e descuidao e passando por riscos enormes, determinado a cumprir sua missão.</li>
-<li><strong>C-3PO: </strong></li>
-<li><strong></strong></li>
-<li><strong></strong></li>
-<li><strong></strong></li>
-<li><strong></strong></li>
+<li><strong>C-3PO: </strong> ao contrário de R2-D2, é medroso e muito preocupado. Por isso, os dois discordam frequentemente, já que ele não sabe da missão dada ao seu parceiro. Apesar disso ele ajuda o grupo durante a jornada e possui uma forte amizade com R2-D2.</li>
+<li><strong>Leia Organa: </strong>princesa de Alderaan que secretamente trabalha com a resistência. É muito inteligente em situações de perigo, salvando os planos roubados de Vader e tirando os grupo da prisão pelo esgoto. Consegue defender Luke e si mesma de vários soldados e, mesmo sendo torturada e ameaçada, não revela a localização da base. Ela se irrita com a imprudência e egoísmo da Han Solo, mas tem esperança nele, acreditando no seu retorno no final do filme. <br>
+Durante todo o filme, usa um vestido branco, representando a pez que busca trazer e seu trabalho como figura diplomática.</li>
+<li><strong>Luke Skywalker: </strong>sonha com algo mais na sua vida, porém quer ajudar seus tios. Ao conseguir uma chance para a aventura, inicialmente recusa pois se importa muito com sua família. Por crescer isolado, não posusi muito conhecimento do mundo e da real história de sua família e precisa aprender muito sobre a força. Mesmo assim, é determinado a lutar pela rebeliçao, entrando em um mundo que não conhecia já dispostoa fazer qualquer coisa pela galáxia. Com pouco treinamento já se torna um bom piloto e consegue utilizar da força. <br>
+Como Leia, usa roupas brancas, representando a paz, mas também sua inocência, já que acabou de entrar na guerra.</li>
+<li><strong>Obi-Wan Kenobi: </strong>um dos únicos Jedis restantes, é assombrado pelo seu passado com Vader e o pai de Luke e quer treina-lo para que ele siga o caminho certo. É dedicado em manter a religião Jedi viva e continua ajudando Luke mesmo após sua morte. <br>
+Suas roupas são claras, mas com tons marrons, mostrando seu passado misterioso e sua conexão sobrenatural com a força.</li>
+<li><strong>Han Solo: </strong> contrabandista e dono da Millenium Falcon, uma das naves mais rápidas na galáxia. No início, apenas se importa em pagar sua dívida, mas durante a jornada, se aprozima dos outros personganes. Apesar das aparências ele se importa com Chewbacca e valoriza as amizades que fez.</li>
 </ul>
+
+### Cores no filme
+A primeira metado do filme é composta pelas cores da terra e areia de Tattoine, mostrando tranquilidade e natureza, longa das naves e bases artificiais da guerra. Ao contrário disso, a Estrela da Morte, Vader e os Stormtroopers têm cores artificiais (branco, preto e cinza), que representam o perigo mortal que trazem e o ambiente que é desconhecido a Luke, em oposição à segurança de antes. <br>
+Essas cores e suas armaduras também removem a humanidade e individualidade desses personagens, que se apresentam como uma única força, sem rosto, com o único objetivo de atacar. A armadura de Vader mostra que ele é parte deles, mas, sendo completamente preta, ele é ainda mais mortal e cruel.<br>
+Os pilotos usam o laranja claro, oposto ao preto, possuem capacetes únicos para cada um que mostram seus rostos, permitindo que a audiência se aproxime mais deles. O laranja tembém representa a amizade e confiaça que os une.
