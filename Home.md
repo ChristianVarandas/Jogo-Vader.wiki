@@ -1,5 +1,13 @@
 Wiki do jogo curto inspirado na cena da entrada do personagem "Darth Vader", no filme "Star Wars: Episódio IV Uma Nova Esperança"
 
 ## Análise e descrição da obra
-O filme retarta parte da guerra entre o Império e a Aliança Rebelde, que rouba os planos da Estrela da MOrte, uma base espacial capaz de destruir planetas inteiros.
+O filme retrata parte da guerra entre o Império e a Aliança Rebelde, que rouba os planos da Estrela da MOrte, uma base espacial capaz de destruir planetas inteiros.
+
+
 A narrativa segue um formato simples da luta do bem e do mal, porém ainda consegue trazer elementos interessantes nos tropos que segue. Um exemplo é a sequência que segue RD-D2 e C3PO no início do filme. Logo após um evento crucial da história, sem nem conhecer o protagonista (Luke), seguimos dois droides que apenas viajam pelo deserto. Apesar de parecer desnecessário, isso nos aproxima desses personagens e do mundo do filme e, mesmo não sendo óbvio, eles são extremamente importantes para a história. Essa é apenas uma das vária cenas onde o filme mostra que ~todos os personagens, não só o protagonista, têm grande importância no enredo.
+
+### Resumo do filme
+A história começa com a tomada de uma nave pelos soldados do império, que buscam os planos roubados da Estrela da Morte. Para impedi-los, a princesa Leia envia os planos com R2-D2, acompanhado por C3PO em uma cápsula para Tatooine. Lá eles são capturados e vendidos para Luke Skywalker e seu tio. Luke encontra uma mensagem de Leia para Obi-Wan Kenobi, que está morando no mesmo planeta sobre o nome de Ben Kenobi. Ele salva Luke e os droides de um ataque do Povo da Areia e consegue acessar a mensagem completa. Então, decide que devem partir para Aldeeran e, apesar da sua relutância, Luke decide ir ao descobrir que seus tios foram incinerados pelos soldados. <br>
+Eles contratam o pilot Han Solo que, com seu parceiro Chewbacca os leva até Alderaan, mas ao chegar lá, percebem que o planeta foi aniquilado pelo Império, que ameaçou Leia com a destruição do planeta caso ela não entregasse o local da base rebelde. <br>
+A Millennium Falcon é atraída prlo raio trator da Estrela da Morte e todos ficam presos na base. Logo são descobertos e entre vária lutam, resgatam a Leia e desligam os sistemas que atraíram a nave. Antes de escaparem, Obi-Wan duela com Darth Vader e é derrotado. <br>
+A Estrela da Morte segue o grupo com um rastreador implantado na nave e está se aproximando da base rebelde. Enquanto isso, os rebeldes preparem seu ataque, onde vários pilotos se juntam para tentar destrui-la. Após muitos deles serem derrotados e uma tentativa falha de um ataque, Luke é guiado pela voz de Obi-Wan e, com a ajuda de Han Solo que retorna no último minuto, destrói a Estrela da Morte, salvando a galáxia.
