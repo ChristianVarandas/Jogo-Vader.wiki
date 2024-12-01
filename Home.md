@@ -30,3 +30,7 @@ Suas roupas são claras, mas com tons marrons, mostrando seu passado misterioso 
 A primeira metado do filme é composta pelas cores da terra e areia de Tattoine, mostrando tranquilidade e natureza, longa das naves e bases artificiais da guerra. Ao contrário disso, a Estrela da Morte, Vader e os Stormtroopers têm cores artificiais (branco, preto e cinza), que representam o perigo mortal que trazem e o ambiente que é desconhecido a Luke, em oposição à segurança de antes. <br>
 Essas cores e suas armaduras também removem a humanidade e individualidade desses personagens, que se apresentam como uma única força, sem rosto, com o único objetivo de atacar. A armadura de Vader mostra que ele é parte deles, mas, sendo completamente preta, ele é ainda mais mortal e cruel.<br>
 Os pilotos usam o laranja claro, oposto ao preto, possuem capacetes únicos para cada um que mostram seus rostos, permitindo que a audiência se aproxime mais deles. O laranja tembém representa a amizade e confiaça que os une.
+
+
+### Cena
+Na nave, vários soldados correm para defender a entrada, enquando C-3PO se desespera. A música se torna mais tensa. A porta é destruída com facilidade e os stormtroopers avançam rapidamente, matando todo em sua frente. No meio do caos, os tiros são silenciados e a música desacelera, porém ainda com um tom ameaçador. Vader entra e é saudado enquanto anda pelos corpos. Sua armadura preta e estatura o marcam com uma presença muito ameaçadora
