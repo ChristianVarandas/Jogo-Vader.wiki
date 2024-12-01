@@ -1,1 +1,5 @@
-Welcome to the Jogo-Vader wiki!
+Wiki do jogo curto inspirado na cena da entrada do personagem "Darth Vader", no filme "Star Wars: Episódio IV Uma Nova Esperança"
+
+## Análise e descrição da obra
+O filme retarta parte da guerra entre o Império e a Aliança Rebelde, que rouba os planos da Estrela da MOrte, uma base espacial capaz de destruir planetas inteiros.
+A narrativa segue um formato simples da luta do bem e do mal, porém ainda consegue trazer elementos interessantes nos tropos que segue. Um exemplo é a sequência que segue RD-D2 e C3PO no início do filme. Logo após um evento crucial da história, sem nem conhecer o protagonista (Luke), seguimos dois droides que apenas viajam pelo deserto. Apesar de parecer desnecessário, isso nos aproxima desses personagens e do mundo do filme e, mesmo não sendo óbvio, eles são extremamente importantes para a história. Essa é apenas uma das vária cenas onde o filme mostra que ~todos os personagens, não só o protagonista, têm grande importância no enredo.
