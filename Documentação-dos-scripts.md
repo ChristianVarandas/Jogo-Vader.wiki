@@ -179,7 +179,7 @@ public class Inimigo : MonoBehaviour
     private void inimigoAtacar()
     {
         RaycastHit ataque;
-        if (Physics.Raycast(transform.position, transform.forward, out ataque, alcance))
+        if (Physics.Raycast(new Vector3(transform.position.x, transform.position.y + 1f, transform.position.z), transform.forward, out ataque, alcance))
         {
             Debug.DrawRay(transform.position, transform.forward * ataque.distance, Color.yellow);
             Debug.Log(ataque.collider.name);
@@ -228,6 +228,7 @@ public class Inimigo : MonoBehaviour
 <ul>
 <li>RaycastHit; armazena informações sobre um Raycast, que é um raio invisível.</li>
 <li>if (Physics.Raycast(transform.position, transform.forward, out ataque, alcance)); Physics.Raycast, cria um raio partindo da posição do inimigo, indo na direção para qual o inimigo está virado. Seu comprimento é igual ao alcance e informações sobre ele são armazenadas em ataque.</li>
+<li>Ao invés apenas transform.position do inimigo, foi criado outro Vector3 simplesmente para fazer o raio sair do torso, e não dos pés do inimgo, pois quando ele sia dos pés, a colisão com o CharacterController não acontecia corretamente.</li>
 <li>if (ataque.collider.gameObject.tag == "Player"); se o raio colidir com o jogador, o valor de dano é subtraído da sua vida.</li>
 </ul>
 
