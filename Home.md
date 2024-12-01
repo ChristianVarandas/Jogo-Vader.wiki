@@ -1,7 +1,7 @@
 Wiki do jogo curto inspirado na cena da entrada do personagem "Darth Vader", no filme "Star Wars: Episódio IV Uma Nova Esperança"
 
 ## Análise e descrição da obra
-O filme retrata parte da guerra entre o Império e a Aliança Rebelde, que rouba os planos da Estrela da MOrte, uma base espacial capaz de destruir planetas inteiros.
+O filme retrata parte da guerra entre o Império e a Aliança Rebelde, que rouba os planos da Estrela da Morte, uma base espacial capaz de destruir planetas inteiros.
 
 
 A narrativa segue um formato simples da luta do bem e do mal, porém ainda consegue trazer elementos interessantes nos tropos que segue. Um exemplo é a sequência que segue RD-D2 e C-3PO no início do filme. Logo após um evento crucial da história, sem nem conhecer o protagonista (Luke), seguimos dois droides que apenas viajam pelo deserto. Apesar de parecer desnecessário, isso nos aproxima desses personagens e do mundo do filme e, mesmo não sendo óbvio, eles são extremamente importantes para a história. Essa é apenas uma das vária cenas onde o filme mostra que ~todos os personagens, não só o protagonista, têm grande importância no enredo.
@@ -33,4 +33,4 @@ Os pilotos usam o laranja claro, oposto ao preto, possuem capacetes únicos para
 
 
 ### Cena
-Na nave, vários soldados correm para defender a entrada, enquando C-3PO se desespera. A música se torna mais tensa. A porta é destruída com facilidade e os stormtroopers avançam rapidamente, matando todo em sua frente. No meio do caos, os tiros são silenciados e a música desacelera, porém ainda com um tom ameaçador. Vader entra e é saudado enquanto anda pelos corpos. Sua armadura preta e estatura o marcam com uma presença muito ameaçadora
+Na nave, vários soldados correm para defender a entrada, enquando C-3PO se desespera. A música se torna mais tensa. A porta é destruída com facilidade e os stormtroopers avançam rapidamente, matando todo em sua frente. No meio do caos, os tiros são silenciados e a música desacelera, porém ainda com um tom ameaçador. Vader entra e é saudado enquanto anda pelos corpos. Sua armadura preta e estatura o marcam com uma presença muito ameaçadora. Suas primeiras falas são com um soldado que está sufocando e interrogando até que ele morre.
