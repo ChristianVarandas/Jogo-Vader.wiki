@@ -15,10 +15,10 @@ A Estrela da Morte segue o grupo com um rastreador implantado na nave e está se
 
 ### Personagens
 <ul>
-<li><strong>RD-D2</strong></li>
+<li><strong>RD-D2: </strong> pequeno droide azul e branco. Fala apenas em beeps, porém suas ações e conversas com C-3PO mostram muita personalidade, sendo destemido e descuidao e passando por riscos enormes, determinado a cumprir sua missão.</li>
+<li><strong>C-3PO: </strong></li>
 <li><strong></strong></li>
 <li><strong></strong></li>
 <li><strong></strong></li>
 <li><strong></strong></li>
 </ul>
-<li><strong></strong></li>
