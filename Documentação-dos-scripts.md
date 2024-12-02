@@ -55,51 +55,68 @@ Fecha o jogo quando o botão "Sair" for clicado.<br>
 
 ## Script do jogador
 ``` csharp
-public class Jogador : MonoBehaviour
+public class AtaqueJogador : MonoBehaviour
 {
+    public Jogador scriptJogador;
+    public GameObject sabre;
+    public bool ataquePronto = true;
+    public float velocidadeAtaque = 3f;
+    public AudioClip somSabreAtaque;
+    public bool atacando = false;
+    public Fase fase;
+    BoxCollider colisor;
 
-    private CharacterController controleJogador;
-    private Transform cam;
-    float speed = 10;
-    public int vida = 100;
-    public Vector3 mover;
-
-    void Start()
+    private void Start()
     {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-        controleJogador = GetComponent<CharacterController>();
-        cam = Camera.main.transform;
-
-        transform.position = new Vector3(280f, 0.43f, -253f);
-
+        colisor = GetComponent<BoxCollider>();
+        colisor.enabled = false;
     }
-
     void Update()
     {
-        float horizontal = Input.GetAxis("Horizontal");
-        float vertical = Input.GetAxis("Vertical");
-
-        mover = new Vector3(horizontal, 0, vertical);
-
-        mover = cam.TransformDirection(mover);
-        mover.y = 0;
-
-        controleJogador.Move(mover * Time.deltaTime * speed);
-
-        if(mover != Vector3.zero)
+        if (Input.GetMouseButtonDown(0) && ataquePronto)
         {
-        transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(mover), Time.deltaTime * 10);
+                ataque();
         }
-       
-        if(vida <= 0)
+    }
+    public void ataque()
+    {
+        atacando = true;
+        colisor.enabled = true;
+        ataquePronto = false;
+        Animator animacao = sabre.GetComponent<Animator>();
+        animacao.SetTrigger("Ataque");
+
+        AudioSource somSabre = GetComponent<AudioSource>();
+        somSabre.PlayOneShot(somSabreAtaque);
+
+        StartCoroutine(tempoAtaque());
+    }
+
+    IEnumerator tempoAtaque()
+    {
+        StartCoroutine(colisaoAtaque());
+        yield return new WaitForSeconds(velocidadeAtaque);
+        ataquePronto = true;
+    }
+
+  IEnumerator colisaoAtaque()
+    {
+        yield return new WaitForSeconds(1f);
+        atacando = false;
+        colisor.enabled = false;
+    }
+
+    public void OnTriggerStay(Collider other)
+    {
+        if(other.tag == "Inimigo" && atacando)
         {
-            SceneManager.LoadScene("FimJogo");
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-        }  
+            Destroy(other.gameObject);
+            Fase.inimigosDerrotados += 1;
+        }
+        
     }
 }
+
 ```
 ### Variáveis
 <ul>
