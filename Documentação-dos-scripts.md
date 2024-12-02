@@ -1,6 +1,6 @@
 
 # Explicações Gerais
-## MétodosDoUnity
+## Métodos do Unity
 
 <ul>
 <li><strong>Start()</strong> <br>
@@ -118,6 +118,7 @@ public class Jogador : MonoBehaviour
 <li>Velocidade: Número que define quão rápido o jogador vai se movimentar</li>
 <li>Vida: Número que define quantos ataque o jogador pode sofrer antes de perder.</li>
 <li>Mover: Vector3 que recebe a entrada do usuário para movê-lo.</li>
+<li>MoverSlider: referência ao componente slider que controla a barra de vida.</li>
 </ul>
 
 <strong>Start()</strong><br>
