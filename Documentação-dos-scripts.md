@@ -20,27 +20,33 @@
 # Scripts do Jogo
 ## Script dos menus
 ``` csharp
-    public class Menu : MonoBehaviour
+    public class Fase : MonoBehaviour
 {
 
-    public void IniciarJogo()
+    public static int inimigosDerrotados;
+    public int totalInimigos;
+    Animator animarPorta;
+
+    // Start is called before the first frame update
+    void Start()
     {
-        SceneManager.LoadScene("Jogo");
+        
     }
 
-    public void SairJogo()
+    // Update is called once per frame
+    void Update()
     {
-        Application.Quit();
+        abrirPorta();
     }
 
-    public void Reiniciar()
+    void abrirPorta()
     {
-        SceneManager.LoadScene("Jogo");
-    }
+        if (inimigosDerrotados > totalInimigos)
+        {
+            animarPorta = GetComponent<Animator>();
+            animarPorta.SetTrigger("PortaAberta");
 
-    public void Voltar()
-    {
-        SceneManager.LoadScene("Menu");
+        }
     }
 }
 ```
