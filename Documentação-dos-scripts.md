@@ -154,65 +154,74 @@ Alternativamente, quando o jogador passar da posição -46, significa que ele ch
 ## Script dos inimigos
 
 ``` csharp
-public class Inimigo : MonoBehaviour
+public class InimigoAtacando : MonoBehaviour
 {
     [SerializeField] float alcance = 20f;
     [SerializeField] float velocidadeOlhar = 5f;
 
     public Jogador JogadorScript;
-    private int vida, dano;
+    public int dano;
     private Transform jogadorTransform;
     private float espera = 0f;
     private float esperaTempo = 3f;
 
+    public AudioClip ataqueTiro;
+    public AudioClip carregarAtaque;
+    AudioSource tocarSom;
+
     void Start()
     {
+        tocarSom = GetComponent<AudioSource>();
         jogadorTransform = GameObject.Find("Jogador").transform;
-
     }
+    
 
     void Update()
     {
-        Vector3 posicaoJogador = new Vector3(jogadorTransform.position.x, transform.position.y, jogadorTransform.position.z);
+       
+        Vector3 posicaoJogador = new Vector3(jogadorTransform.position.x, transform.position.y, jogadorTransform.position.z); 
 
-        if(JogadorScript.vida <= 0)
-        {
-            SceneManager.LoadScene("FimJogo");
-        }
- 
-        if (Vector3.Distance(transform.position, posicaoJogador) < alcance)
-        {
 
+
+        if (Vector3.Distance(transform.position, posicaoJogador) < alcance) // QUando o jogador estiver dentro do alcance
+        {
+            //tudo isso é pro inimigo se virar pro jogador
             Vector3 direcaoJogador = posicaoJogador - transform.position;
             float virar = velocidadeOlhar * Time.deltaTime;
             Vector3 virarPara = Vector3.RotateTowards(transform.forward, direcaoJogador, virar, 0f);
 
             transform.rotation = Quaternion.LookRotation(virarPara);
 
-            espera += Time.deltaTime;
-            if (espera >= esperaTempo)
+            if (espera <= 0.1)
+            {
+                tocarSom.PlayOneShot(carregarAtaque);
+            }
+            espera += Time.deltaTime; //conta o tempo que passou
+            Debug.Log(espera);
+            if (espera >= esperaTempo) // após X segundos reseta o contador e faz o ataque
             {
                 espera = espera - esperaTempo;
+
                 inimigoAtacar();
-                Debug.Log("tempo");
             }
         }
-    }       
 
-    private void inimigoAtacar()
+    }
+    public void inimigoAtacar()
     {
+        //Cria um raycast mirado no jogador
         RaycastHit ataque;
         if (Physics.Raycast(new Vector3(transform.position.x, transform.position.y + 1f, transform.position.z), transform.forward, out ataque, alcance))
         {
-            Debug.DrawRay(transform.position, transform.forward * ataque.distance, Color.yellow);
-            Debug.Log(ataque.collider.name);
+            Debug.Log(ataque.collider);
+            tocarSom.PlayOneShot(ataqueTiro);
             if (ataque.collider.gameObject.tag == "Player")
             {
-                JogadorScript.vida -= 20;
-                Debug.Log(JogadorScript.vida);
+                JogadorScript.vida -= dano;
             }
         }
     }
+
 }
 ```
 ### Variáveis
