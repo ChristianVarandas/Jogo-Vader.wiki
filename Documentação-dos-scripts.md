@@ -20,33 +20,26 @@
 # Scripts do Jogo
 ## Script dos menus
 ``` csharp
-    public class Fase : MonoBehaviour
+public class Menu : MonoBehaviour
 {
-
-    public static int inimigosDerrotados;
-    public int totalInimigos;
-    Animator animarPorta;
-
-    // Start is called before the first frame update
     void Start()
     {
-        
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+    public void IniciarJogo()
+    {
+        SceneManager.LoadScene("Jogo");
     }
 
-    // Update is called once per frame
-    void Update()
+    public void SairJogo()
     {
-        abrirPorta();
+        Application.Quit();
     }
 
-    void abrirPorta()
+    public void Voltar()
     {
-        if (inimigosDerrotados > totalInimigos)
-        {
-            animarPorta = GetComponent<Animator>();
-            animarPorta.SetTrigger("PortaAberta");
-
-        }
+        SceneManager.LoadScene("Menu");
     }
 }
 ```
@@ -61,66 +54,60 @@ Fecha o jogo quando o botão "Sair" for clicado.<br>
 
 ## Script do jogador
 ``` csharp
-public class AtaqueJogador : MonoBehaviour
+public class Jogador : MonoBehaviour
 {
-    public Jogador scriptJogador;
-    public GameObject sabre;
-    public bool ataquePronto = true;
-    public float velocidadeAtaque = 3f;
-    public AudioClip somSabreAtaque;
-    public bool atacando = false;
-    public Fase fase;
-    BoxCollider colisor;
 
-    private void Start()
+    private CharacterController controleJogador;
+    private Transform cam;
+    float Velocidade = 12;
+    public int vida = 100;
+    public Vector3 mover;
+    public Slider moverSlider;
+    
+
+    // Start is called before the first frame update
+    void Start()
     {
-        colisor = GetComponent<BoxCollider>();
-        colisor.enabled = false;
+        Cursor.lockState = CursorLockMode.Locked;
+
+        controleJogador = GetComponent<CharacterController>();
+        cam = Camera.main.transform;
+
+        transform.position = new Vector3(280f, 0.43f, -253f);
+
+        moverSlider.maxValue = 100;
+        moverSlider.minValue = 0;
     }
+
+    // Update is called once per frame
     void Update()
     {
-        if (Input.GetMouseButtonDown(0) && ataquePronto)
+        float horizontal = Input.GetAxis("Horizontal");
+        float vertical = Input.GetAxis("Vertical");
+
+
+
+        mover = new Vector3(horizontal, 0, vertical);
+
+        mover = cam.TransformDirection(mover);
+        mover.y = 0;
+
+        controleJogador.Move(mover * Time.deltaTime * Velocidade);
+
+        if (mover != Vector3.zero)
         {
-                ataque();
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(mover), Time.deltaTime * 10);
         }
-    }
-    public void ataque()
-    {
-        atacando = true;
-        colisor.enabled = true;
-        ataquePronto = false;
-        Animator animacao = sabre.GetComponent<Animator>();
-        animacao.SetTrigger("Ataque");
 
-        AudioSource somSabre = GetComponent<AudioSource>();
-        somSabre.PlayOneShot(somSabreAtaque);
-
-        StartCoroutine(tempoAtaque());
-    }
-
-    IEnumerator tempoAtaque()
-    {
-        StartCoroutine(colisaoAtaque());
-        yield return new WaitForSeconds(velocidadeAtaque);
-        ataquePronto = true;
-    }
-
-  IEnumerator colisaoAtaque()
-    {
-        yield return new WaitForSeconds(1f);
-        atacando = false;
-        colisor.enabled = false;
-    }
-
-    public void OnTriggerStay(Collider other)
-    {
-        if(other.tag == "Inimigo" && atacando)
+        if (vida <= 0 || transform.position.z >= -46)
         {
-            Destroy(other.gameObject);
-            Fase.inimigosDerrotados += 1;
+            SceneManager.LoadScene("FimJogo");
         }
         
+            moverSlider.value = vida;
+
     }
+
 }
 
 ```
@@ -268,10 +255,18 @@ public class InimigoAtacando : MonoBehaviour
 ``` csharp
 public class Fase : MonoBehaviour
 {
+
     public static int inimigosDerrotados;
     public int totalInimigos;
-    public bool portaAberta = false;
+    Animator animarPorta;
 
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
     void Update()
     {
         abrirPorta();
@@ -281,9 +276,9 @@ public class Fase : MonoBehaviour
     {
         if (inimigosDerrotados > totalInimigos)
         {
-            Animator animarPorta = GetComponent<Animator>();
-            portaAberta = true;
+            animarPorta = GetComponent<Animator>();
             animarPorta.SetTrigger("PortaAberta");
+
         }
     }
 }
@@ -313,20 +308,24 @@ public class AtaqueJogador : MonoBehaviour
     public AudioClip somSabreAtaque;
     public bool atacando = false;
     public Fase fase;
+    BoxCollider colisor;
 
+    private void Start()
+    {
+        colisor = GetComponent<BoxCollider>();
+        colisor.enabled = false;
+    }
     void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) && ataquePronto)
         {
-            if (ataquePronto)
-            {
                 ataque();
-            }
         }
     }
     public void ataque()
     {
         atacando = true;
+        colisor.enabled = true;
         ataquePronto = false;
         Animator animacao = sabre.GetComponent<Animator>();
         animacao.SetTrigger("Ataque");
@@ -348,18 +347,20 @@ public class AtaqueJogador : MonoBehaviour
     {
         yield return new WaitForSeconds(1f);
         atacando = false;
+        colisor.enabled = false;
     }
 
-    private void OnTriggerStay(Collider other)
+    public void OnTriggerStay(Collider other)
     {
-        if (other.tag == "Inimigo" && atacando)
+        if(other.tag == "Inimigo" && atacando)
         {
-            Debug.Log(other.name);
             Destroy(other.gameObject);
             Fase.inimigosDerrotados += 1;
         }
+        
     }
 }
+
 ```
 
 ### Variáveis
