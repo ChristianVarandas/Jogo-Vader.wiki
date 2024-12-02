@@ -136,7 +136,8 @@ public class Jogador : MonoBehaviour
 <li>if(vida <= 0 || transform.position.z >= -46); o sinal || signifaca que esxistem duas condições e a condicional será verdadeira se uma delas ou ambas, for verdadeira.<br>
 Cada vez que o jogador sofre um ataque, o valor da sua vida diminui e quando ele chega a 0, o jogador perde e é enviado para o menu final. <br>
 Alternativamente, quando o jogador passar da posição -46, significa que ele chegou no fim do mapa e ganhou, também sendo levado para a atela final.</li>
-<br> 
+<li>moverSlider.max/minValue: define os valores máximo e mínimo da barra de vida como a vida máxima e mínima.</li>
+<li>moverSlider.value = vida: define o comprimento da barra de vida (que é igual ao valor do slider) com o valor da vida do jogador. </li>
 
 
 ## Script dos inimigos
@@ -221,6 +222,8 @@ public class InimigoAtacando : MonoBehaviour
 <li>JogadorTransform; referência ao componente Transform do jogador para usar sua posição.</li>
 <li>Espera; usada como um contador para o tempo entre os ataques.</li>
 <li>EsperaTempo; valor que o inimigo espera antes de atacar.</li>
+<li>tocarSom: referência ao componente AudioSource, que reproduz arquivos de áudio. </li>
+<li>AudioClip(s): referências à arquivos de som</li>
 </ul>
 
 <strong>Start()</strong><br>
@@ -240,6 +243,8 @@ public class InimigoAtacando : MonoBehaviour
 <li>Quaternion.LookRotation(virarPara); faz com que a frente do objeto seja rotacionada para a direção de virarPara. O quaternion é o que o Unity usa pra realizar rotações.</li>
 <li>espera += Time.deltaTime; quando o jogador entra no alcance, o ataque é carregado. Essa soma aumenta o valor do contador com o tempo.</li>
 <li>if (espera >= esperaTempo); quando passa tempo suficiente para o ataque ser realizado, o contador volta pro 0 e o método inimigoAtacar é chamado.</li>
+<li> if (espera <= 0.1): quando o contador de tempo estiver no zero e o inimigo esperando para atacar;  </li>
+<li>PlayOneShot, reproduz um arquivo de som uma vez. No caso acima, toca o som de carregamento da arma e depois, o de tiro.</li>
 </li>
 </ul>
 </ul>
